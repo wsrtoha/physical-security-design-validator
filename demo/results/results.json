@@ -1,0 +1,674 @@
+{
+ "checks": [
+  {
+   "expected": {
+    "exit": 0,
+    "failing": [],
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "id": "D-01",
+   "observed": {
+    "exit": 0,
+    "failing": [],
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "result": "PASS",
+   "title": "Clean office scenario passes every modeled rule"
+  },
+  {
+   "expected": {
+    "exit": 0,
+    "failing": [],
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "id": "D-02",
+   "observed": {
+    "exit": 0,
+    "failing": [],
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "result": "PASS",
+   "title": "Clean campus scenario passes every modeled rule"
+  },
+  {
+   "expected": {
+    "exit": 0,
+    "failing": [],
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "id": "D-03",
+   "observed": {
+    "exit": 0,
+    "failing": [],
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "result": "PASS",
+   "title": "Clean warehouse scenario passes every modeled rule"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R15"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-04",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R15"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault campus_missing_standby is reported by R15"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R15"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-05",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R15"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault campus_self_standby is reported by R15"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R16"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-06",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R16"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault campus_small_standby is reported by R16"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R15"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-07",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R15"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault campus_standby_cycle is reported by R15"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R04",
+     "R06"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-08",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R04",
+     "R06"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_camera_in_recorder_zone is reported by R04, R06"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R11"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-09",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R11"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_camera_license_short is reported by R11"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R06",
+     "R17"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-10",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R06",
+     "R17"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_conflicting_flow is reported by R06, R17"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R06"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-11",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R06"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_denied_camera_flow is reported by R06"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R12"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-12",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R12"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_door_license_short is reported by R12"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R05"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-13",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R05"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_door_zone_mismatch is reported by R05"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R09"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-14",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R09"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_few_channels is reported by R09"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R07"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-15",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R07"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_long_retention is reported by R07"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R08"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-16",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R08"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_low_ingest is reported by R08"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R06"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-17",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R06"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_missing_camera_flow is reported by R06"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R13"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-18",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R13"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_power_short is reported by R13"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R14"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-19",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R14"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_runtime_short is reported by R14"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R10"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-20",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R10"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_small_controller is reported by R10"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R17"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-21",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R17"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault office_unrequired_standby is reported by R17"
+  },
+  {
+   "expected": {
+    "exit": 1,
+    "failing": [
+     "R06",
+     "R07",
+     "R09",
+     "R13",
+     "R17"
+    ],
+    "status": "FAIL"
+   },
+   "id": "D-22",
+   "observed": {
+    "exit": 1,
+    "failing": [
+     "R06",
+     "R07",
+     "R09",
+     "R13",
+     "R17"
+    ],
+    "status": "FAIL"
+   },
+   "result": "PASS",
+   "title": "Seeded fault warehouse_combined is reported by R06, R07, R09, R13, R17"
+  },
+  {
+   "expected": {
+    "code": "JSON_SYNTAX",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "id": "D-23",
+   "observed": {
+    "code": "JSON_SYNTAX",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "result": "PASS",
+   "title": "Invalid input (trailing comma) stops with a constant code and no calculation"
+  },
+  {
+   "expected": {
+    "code": "DUPLICATE_KEY",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "id": "D-24",
+   "observed": {
+    "code": "DUPLICATE_KEY",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "result": "PASS",
+   "title": "Invalid input (duplicate key) stops with a constant code and no calculation"
+  },
+  {
+   "expected": {
+    "code": "NUMBER_FORMAT",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "id": "D-25",
+   "observed": {
+    "code": "NUMBER_FORMAT",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "result": "PASS",
+   "title": "Invalid input (fraction in an integer field) stops with a constant code and no calculation"
+  },
+  {
+   "expected": {
+    "code": "DANGLING_REFERENCE",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "id": "D-26",
+   "observed": {
+    "code": "DANGLING_REFERENCE",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "result": "PASS",
+   "title": "Invalid input (dangling recorder reference) stops with a constant code and no calculation"
+  },
+  {
+   "expected": {
+    "code": "WRONG_TYPE_REFERENCE",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "id": "D-27",
+   "observed": {
+    "code": "WRONG_TYPE_REFERENCE",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "result": "PASS",
+   "title": "Invalid input (camera on a door license) stops with a constant code and no calculation"
+  },
+  {
+   "expected": {
+    "code": "CARDINALITY_EMPTY_GLOBAL",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "id": "D-28",
+   "observed": {
+    "code": "CARDINALITY_EMPTY_GLOBAL",
+    "exit": 3,
+    "keys": [
+     "error",
+     "input_schema_version",
+     "status",
+     "tool",
+     "tool_version"
+    ],
+    "status": "INVALID"
+   },
+   "result": "PASS",
+   "title": "Invalid input (no door anywhere) stops with a constant code and no calculation"
+  },
+  {
+   "expected": {
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "id": "L-1",
+   "observed": {
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "result": "LIMITATION",
+   "title": "Flows to a standby recorder are not required: a standby in its own zone, with no declared flow from the camera zone, still passes R06"
+  },
+  {
+   "expected": {
+    "status": "PASS_FOR_MODELED_RULES",
+    "unused": [
+     "ZONE01>ZONE04"
+    ]
+   },
+   "id": "L-2",
+   "observed": {
+    "status": "PASS_FOR_MODELED_RULES",
+    "unused": [
+     "ZONE01>ZONE04"
+    ]
+   },
+   "result": "LIMITATION",
+   "title": "Extra ALLOW flows are not judged: a camera zone allowed to reach the management zone passes and is only listed as unused"
+  },
+  {
+   "expected": {
+    "combined_exceeds": true,
+    "status": "PASS"
+   },
+   "id": "L-3",
+   "observed": {
+    "combined_exceeds": true,
+    "status": "PASS"
+   },
+   "result": "LIMITATION",
+   "title": "A shared standby is checked for one primary loss at a time: two primaries whose combined load exceeds the standby's storage still pass R16"
+  },
+  {
+   "expected": {
+    "status": "PASS"
+   },
+   "id": "L-4",
+   "observed": {
+    "status": "PASS"
+   },
+   "result": "LIMITATION",
+   "title": "Storage covers stream bytes only: a recorder filled exactly to capacity passes, with no allowance for file-system, index or variable-bitrate overhead"
+  },
+  {
+   "expected": {
+    "states": [
+     "NOT_APPLICABLE",
+     "REVIEW_REQUIRED"
+    ],
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "id": "L-5",
+   "observed": {
+    "states": [
+     "NOT_APPLICABLE",
+     "REVIEW_REQUIRED"
+    ],
+    "status": "PASS_FOR_MODELED_RULES"
+   },
+   "result": "LIMITATION",
+   "title": "The result is a consistency check of declared values, not an approval: a clean design returns PASS_FOR_MODELED_RULES and every checklist item still requires human review"
+  }
+ ],
+ "counts": {
+  "FAIL": 0,
+  "FINDING": 0,
+  "LIMITATION": 5,
+  "PASS": 28
+ },
+ "tool_version": "0.1.1"
+}

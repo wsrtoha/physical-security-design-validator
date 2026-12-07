@@ -1,0 +1,32 @@
+{
+ "note": "Literal values computed by hand from the formulas in docs/calculations.md. Units: bytes, kbps, channels, mW, minutes.",
+ "office": {
+  "camera_bytes": {"CAM001": 604800000000},
+  "recorder_demand_bytes": {"REC001": 7257600000000},
+  "recorder_capacity_bytes": {"REC001": 9000000000000},
+  "recorder_ingest_kbps": {"REC001": 48000},
+  "power_demand_mW": {"PWR001": 72000, "PWR002": 10000},
+  "power_budget_mW": {"PWR001": 96000, "PWR002": 40000},
+  "runtime_min": {"PWR001": 150, "PWR002": 270}
+ },
+ "campus": {
+  "camera_bytes": {"CAM001": 1296000000000, "CAM021": 151200000000},
+  "recorder_demand_bytes": {"REC001": 20736000000000, "REC002": 5184000000000, "REC003": 1814400000000},
+  "recorder_capacity_bytes": {"REC001": 21600000000000, "REC002": 27000000000000, "REC003": 3600000000000},
+  "recorder_ingest_kbps": {"REC001": 64000, "REC002": 16000, "REC003": 24000},
+  "standby_loss": {"REC001": {"storage_bytes": 25920000000000, "ingest_kbps": 80000, "channels": 20}},
+  "power_demand_mW": {"PWR001": 120000, "PWR002": 10000, "PWR003": 72000, "PWR004": 10000},
+  "power_budget_mW": {"PWR001": 160000, "PWR002": 40000, "PWR003": 96000, "PWR004": 40000},
+  "runtime_min": {"PWR001": 180, "PWR002": 270, "PWR003": 150, "PWR004": 270}
+ },
+ "warehouse": {
+  "camera_bytes": {"CAM001": 648000000000},
+  "recorder_demand_bytes": {"REC001": 12960000000000, "REC002": 0},
+  "recorder_capacity_bytes": {"REC001": 14400000000000, "REC002": 14400000000000},
+  "recorder_ingest_kbps": {"REC001": 40000, "REC002": 0},
+  "standby_loss": {"REC001": {"storage_bytes": 12960000000000, "ingest_kbps": 40000, "channels": 20}},
+  "power_demand_mW": {"PWR001": 120000, "PWR002": 10000},
+  "power_budget_mW": {"PWR001": 160000, "PWR002": 40000},
+  "runtime_min": {"PWR001": 135, "PWR002": 270}
+ }
+}

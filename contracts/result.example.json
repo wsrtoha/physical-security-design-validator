@@ -1,0 +1,401 @@
+{
+ "checklist": [
+  {
+   "evidence": "DESIGN_REVIEW",
+   "id": "CL01",
+   "rules": [
+    "R01",
+    "R02",
+    "R03"
+   ],
+   "state": "REVIEW_REQUIRED",
+   "title": "Confirm that every device and declaration is assigned within its own site"
+  },
+  {
+   "evidence": "DESIGN_REVIEW",
+   "id": "CL02",
+   "rules": [
+    "R04",
+    "R05"
+   ],
+   "state": "REVIEW_REQUIRED",
+   "title": "Review zone roles for cameras, recorders, controllers and management"
+  },
+  {
+   "evidence": "POLICY_REVIEW",
+   "id": "CL03",
+   "rules": [
+    "R06",
+    "R17"
+   ],
+   "state": "REVIEW_REQUIRED",
+   "title": "Review the declared zone-to-zone flow policy"
+  },
+  {
+   "evidence": "CAPACITY_VERIFICATION",
+   "id": "CL04",
+   "rules": [
+    "R07"
+   ],
+   "state": "REVIEW_REQUIRED",
+   "title": "Verify retention storage against usable capacity after reserve"
+  },
+  {
+   "evidence": "CAPACITY_VERIFICATION",
+   "id": "CL05",
+   "rules": [
+    "R08",
+    "R09"
+   ],
+   "state": "REVIEW_REQUIRED",
+   "title": "Verify recorder ingest and channel allocation"
+  },
+  {
+   "evidence": "CAPACITY_VERIFICATION",
+   "id": "CL06",
+   "rules": [
+    "R10"
+   ],
+   "state": "REVIEW_REQUIRED",
+   "title": "Verify door controller channel allocation"
+  },
+  {
+   "evidence": "LICENSE_REVIEW",
+   "id": "CL07",
+   "rules": [
+    "R11",
+    "R12"
+   ],
+   "state": "REVIEW_REQUIRED",
+   "title": "Review camera and door license entitlements"
+  },
+  {
+   "evidence": "POWER_REVIEW",
+   "id": "CL08",
+   "rules": [
+    "R13",
+    "R14"
+   ],
+   "state": "REVIEW_REQUIRED",
+   "title": "Review the modeled power budget and backup runtime"
+  },
+  {
+   "evidence": "RESILIENCE_REVIEW",
+   "id": "CL09",
+   "rules": [
+    "R15",
+    "R16"
+   ],
+   "state": "NOT_APPLICABLE",
+   "title": "Review standby recorder declarations and single-primary loss capacity"
+  }
+ ],
+ "input_schema_version": "1.0",
+ "rules": [
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 29,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R01",
+   "status": "PASS",
+   "title": "Strict schema and cardinality"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 29,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R02",
+   "status": "PASS",
+   "title": "Unique identifiers and correct references"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 29,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R03",
+   "status": "PASS",
+   "title": "Site ownership and complete assignment"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 13,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R04",
+   "status": "PASS",
+   "title": "Camera and recorder zone roles"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 5,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R05",
+   "status": "PASS",
+   "title": "Controller, management and door zone roles"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 2,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R06",
+   "status": "PASS",
+   "title": "Declared flows for required zone pairs"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 1,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R07",
+   "operands": [
+    {
+     "capacity": 9000000000000,
+     "demand": 7257600000000,
+     "e": "REC001",
+     "margin": 1742400000000
+    }
+   ],
+   "status": "PASS",
+   "title": "Retention storage capacity",
+   "unit": "bytes"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 1,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R08",
+   "operands": [
+    {
+     "capacity": 100000,
+     "demand": 48000,
+     "e": "REC001",
+     "margin": 52000
+    }
+   ],
+   "status": "PASS",
+   "title": "Recorder ingest capacity",
+   "unit": "kbps"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 1,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R09",
+   "operands": [
+    {
+     "capacity": 16,
+     "demand": 12,
+     "e": "REC001",
+     "margin": 4
+    }
+   ],
+   "status": "PASS",
+   "title": "Recorder channel allocation",
+   "unit": "channels"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 1,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R10",
+   "operands": [
+    {
+     "capacity": 8,
+     "demand": 4,
+     "e": "CTL001",
+     "margin": 4
+    }
+   ],
+   "status": "PASS",
+   "title": "Door controller channel capacity",
+   "unit": "channels"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 1,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R11",
+   "operands": [
+    {
+     "capacity": 16,
+     "demand": 12,
+     "e": "LIC01",
+     "margin": 4
+    }
+   ],
+   "status": "PASS",
+   "title": "Camera license counts",
+   "unit": "licenses"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 1,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R12",
+   "operands": [
+    {
+     "capacity": 8,
+     "demand": 4,
+     "e": "LIC02",
+     "margin": 4
+    }
+   ],
+   "status": "PASS",
+   "title": "Door license counts",
+   "unit": "licenses"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 2,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R13",
+   "operands": [
+    {
+     "capacity": 96000,
+     "demand": 72000,
+     "e": "PWR001",
+     "margin": 24000
+    },
+    {
+     "capacity": 40000,
+     "demand": 10000,
+     "e": "PWR002",
+     "margin": 30000
+    }
+   ],
+   "status": "PASS",
+   "title": "Modeled power budget",
+   "unit": "mW"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 2,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R14",
+   "operands": [
+    {
+     "capacity": 150,
+     "demand": 60,
+     "e": "PWR001",
+     "margin": 90
+    },
+    {
+     "capacity": 270,
+     "demand": 120,
+     "e": "PWR002",
+     "margin": 150
+    }
+   ],
+   "status": "PASS",
+   "title": "Backup runtime",
+   "unit": "minutes"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 0,
+    "failed": 0,
+    "not_applicable": 1,
+    "not_evaluated": 0
+   },
+   "id": "R15",
+   "status": "NOT_APPLICABLE",
+   "title": "Required standby presence and independence"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 0,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R16",
+   "status": "NOT_APPLICABLE",
+   "title": "Single-primary loss capacity on the standby"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 3,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R17",
+   "status": "PASS",
+   "title": "Contradictory declarations"
+  },
+  {
+   "affected": [],
+   "counts": {
+    "evaluated": 9,
+    "failed": 0,
+    "not_applicable": 0,
+    "not_evaluated": 0
+   },
+   "id": "R18",
+   "status": "PASS",
+   "title": "Checklist derivation and traceability"
+  }
+ ],
+ "scope": "Consistency of declared values against modeled rules only. Not a design approval.",
+ "status": "PASS_FOR_MODELED_RULES",
+ "tool": "physical-security-design-validator",
+ "tool_version": "0.1.1",
+ "unused": []
+}

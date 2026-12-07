@@ -1,0 +1,443 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "design.v1.0.schema.json",
+ "title": "Fictional electronic security design, input schema 1.0",
+ "description": "Documents the input contract. The validator does not use a JSON Schema library: psdv/schema.py implements the same rules, and tests/test_psdv.py checks that both agree. Cross-field rules (unique ids, same-site references, license category, at least one camera and one door, no duplicate flow) are enforced by the validator and are not expressible here.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "sites",
+  "cameras",
+  "doors",
+  "recorders",
+  "controllers",
+  "power_groups",
+  "zones",
+  "flows",
+  "license_pools"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "sites": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 8,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$"
+     }
+    }
+   }
+  },
+  "cameras": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 256,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "site",
+     "recorder",
+     "zone",
+     "power_group",
+     "license_pool",
+     "bitrate_kbps",
+     "duty_bp",
+     "retention_days",
+     "load_mW"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^CAM[0-9]{3}$"
+     },
+     "site": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$",
+      "description": "reference to a site in the same site"
+     },
+     "recorder": {
+      "type": "string",
+      "pattern": "^REC[0-9]{3}$",
+      "description": "reference to a recorder in the same site"
+     },
+     "zone": {
+      "type": "string",
+      "pattern": "^ZONE[0-9]{2}$",
+      "description": "reference to a zone in the same site"
+     },
+     "power_group": {
+      "type": "string",
+      "pattern": "^PWR[0-9]{3}$",
+      "description": "reference to a power group in the same site"
+     },
+     "license_pool": {
+      "type": "string",
+      "pattern": "^LIC[0-9]{2}$",
+      "description": "reference to a license pool in the same site"
+     },
+     "bitrate_kbps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+     },
+     "duty_bp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+     },
+     "retention_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650
+     },
+     "load_mW": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+     }
+    }
+   }
+  },
+  "doors": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 128,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "site",
+     "controller",
+     "zone",
+     "license_pool"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^DOOR[0-9]{3}$"
+     },
+     "site": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$",
+      "description": "reference to a site in the same site"
+     },
+     "controller": {
+      "type": "string",
+      "pattern": "^CTL[0-9]{3}$",
+      "description": "reference to a controller in the same site"
+     },
+     "zone": {
+      "type": "string",
+      "pattern": "^ZONE[0-9]{2}$",
+      "description": "reference to a zone in the same site"
+     },
+     "license_pool": {
+      "type": "string",
+      "pattern": "^LIC[0-9]{2}$",
+      "description": "reference to a license pool in the same site"
+     }
+    }
+   }
+  },
+  "recorders": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 32,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "site",
+     "zone",
+     "usable_MB",
+     "storage_reserve_bp",
+     "ingest_kbps",
+     "max_channels",
+     "resilience_required",
+     "standby_recorder"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^REC[0-9]{3}$"
+     },
+     "site": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$",
+      "description": "reference to a site in the same site"
+     },
+     "zone": {
+      "type": "string",
+      "pattern": "^ZONE[0-9]{2}$",
+      "description": "reference to a zone in the same site"
+     },
+     "usable_MB": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+     },
+     "storage_reserve_bp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9000
+     },
+     "ingest_kbps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+     },
+     "max_channels": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256
+     },
+     "resilience_required": {
+      "type": "boolean"
+     },
+     "standby_recorder": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^REC[0-9]{3}$",
+      "description": "reference to another recorder in the same site, or null"
+     }
+    }
+   }
+  },
+  "controllers": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 32,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "site",
+     "zone",
+     "management_zone",
+     "power_group",
+     "max_channels",
+     "load_mW"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^CTL[0-9]{3}$"
+     },
+     "site": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$",
+      "description": "reference to a site in the same site"
+     },
+     "zone": {
+      "type": "string",
+      "pattern": "^ZONE[0-9]{2}$",
+      "description": "reference to a zone in the same site"
+     },
+     "management_zone": {
+      "type": "string",
+      "pattern": "^ZONE[0-9]{2}$",
+      "description": "reference to a zone in the same site"
+     },
+     "power_group": {
+      "type": "string",
+      "pattern": "^PWR[0-9]{3}$",
+      "description": "reference to a power group in the same site"
+     },
+     "max_channels": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 128
+     },
+     "load_mW": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+     }
+    }
+   }
+  },
+  "power_groups": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 32,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "site",
+     "usable_power_mW",
+     "power_reserve_bp",
+     "usable_energy_mWh",
+     "efficiency_bp",
+     "target_runtime_min"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^PWR[0-9]{3}$"
+     },
+     "site": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$",
+      "description": "reference to a site in the same site"
+     },
+     "usable_power_mW": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+     },
+     "power_reserve_bp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9000
+     },
+     "usable_energy_mWh": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+     },
+     "efficiency_bp": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+     },
+     "target_runtime_min": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1440
+     }
+    }
+   }
+  },
+  "zones": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 32,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "site",
+     "role"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^ZONE[0-9]{2}$"
+     },
+     "site": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$",
+      "description": "reference to a site in the same site"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "CAMERA",
+       "CONTROLLER",
+       "RECORDER",
+       "MANAGEMENT"
+      ]
+     }
+    }
+   }
+  },
+  "flows": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 128,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "site",
+     "source_zone",
+     "destination_zone",
+     "decision"
+    ],
+    "properties": {
+     "site": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$",
+      "description": "reference to a site in the same site"
+     },
+     "source_zone": {
+      "type": "string",
+      "pattern": "^ZONE[0-9]{2}$",
+      "description": "reference to a zone in the same site"
+     },
+     "destination_zone": {
+      "type": "string",
+      "pattern": "^ZONE[0-9]{2}$",
+      "description": "reference to a zone in the same site"
+     },
+     "decision": {
+      "type": "string",
+      "enum": [
+       "ALLOW",
+       "DENY"
+      ]
+     }
+    }
+   }
+  },
+  "license_pools": {
+   "type": "array",
+   "minItems": 0,
+   "maxItems": 32,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "site",
+     "category",
+     "entitlement"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^LIC[0-9]{2}$"
+     },
+     "site": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$",
+      "description": "reference to a site in the same site"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "CAMERA",
+       "DOOR"
+      ]
+     },
+     "entitlement": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+     }
+    }
+   }
+  }
+ }
+}

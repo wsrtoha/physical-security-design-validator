@@ -1,0 +1,278 @@
+{
+ "schema_version": "1.0",
+ "sites": [
+  {
+   "id": "S01"
+  }
+ ],
+ "cameras": [
+  {
+   "id": "CAM001",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM002",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM003",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM004",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM005",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM006",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM007",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM008",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM009",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM010",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM011",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  },
+  {
+   "id": "CAM012",
+   "site": "S01",
+   "recorder": "REC001",
+   "zone": "ZONE01",
+   "power_group": "PWR001",
+   "license_pool": "LIC01",
+   "bitrate_kbps": 4000,
+   "duty_bp": 10000,
+   "retention_days": 14,
+   "load_mW": 6000
+  }
+ ],
+ "doors": [
+  {
+   "id": "DOOR001",
+   "site": "S01",
+   "controller": "CTL001",
+   "zone": "ZONE03",
+   "license_pool": "LIC02"
+  },
+  {
+   "id": "DOOR002",
+   "site": "S01",
+   "controller": "CTL001",
+   "zone": "ZONE03",
+   "license_pool": "LIC02"
+  },
+  {
+   "id": "DOOR003",
+   "site": "S01",
+   "controller": "CTL001",
+   "zone": "ZONE03",
+   "license_pool": "LIC02"
+  },
+  {
+   "id": "DOOR004",
+   "site": "S01",
+   "controller": "CTL001",
+   "zone": "ZONE03",
+   "license_pool": "LIC02"
+  }
+ ],
+ "recorders": [
+  {
+   "id": "REC001",
+   "site": "S01",
+   "zone": "ZONE02",
+   "usable_MB": 10000000,
+   "storage_reserve_bp": 1000,
+   "ingest_kbps": 100000,
+   "max_channels": 16,
+   "resilience_required": false,
+   "standby_recorder": null
+  }
+ ],
+ "controllers": [
+  {
+   "id": "CTL001",
+   "site": "S01",
+   "zone": "ZONE03",
+   "management_zone": "ZONE04",
+   "power_group": "PWR002",
+   "max_channels": 8,
+   "load_mW": 10000
+  }
+ ],
+ "power_groups": [
+  {
+   "id": "PWR001",
+   "site": "S01",
+   "usable_power_mW": 120000,
+   "power_reserve_bp": 2000,
+   "usable_energy_mWh": 200000,
+   "efficiency_bp": 9000,
+   "target_runtime_min": 60
+  },
+  {
+   "id": "PWR002",
+   "site": "S01",
+   "usable_power_mW": 50000,
+   "power_reserve_bp": 2000,
+   "usable_energy_mWh": 50000,
+   "efficiency_bp": 9000,
+   "target_runtime_min": 120
+  }
+ ],
+ "zones": [
+  {
+   "id": "ZONE01",
+   "site": "S01",
+   "role": "CAMERA"
+  },
+  {
+   "id": "ZONE02",
+   "site": "S01",
+   "role": "RECORDER"
+  },
+  {
+   "id": "ZONE03",
+   "site": "S01",
+   "role": "CONTROLLER"
+  },
+  {
+   "id": "ZONE04",
+   "site": "S01",
+   "role": "MANAGEMENT"
+  }
+ ],
+ "flows": [
+  {
+   "site": "S01",
+   "source_zone": "ZONE01",
+   "destination_zone": "ZONE02",
+   "decision": "ALLOW"
+  },
+  {
+   "site": "S01",
+   "source_zone": "ZONE03",
+   "destination_zone": "ZONE04",
+   "decision": "ALLOW"
+  }
+ ],
+ "license_pools": [
+  {
+   "id": "LIC01",
+   "site": "S01",
+   "category": "CAMERA",
+   "entitlement": 16
+  },
+  {
+   "id": "LIC02",
+   "site": "S01",
+   "category": "DOOR",
+   "entitlement": 8
+  }
+ ]
+}

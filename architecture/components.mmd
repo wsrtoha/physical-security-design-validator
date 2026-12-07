@@ -1,0 +1,11 @@
+flowchart TD
+  IN[/"design JSON on stdin<br/>(untrusted, max 64 KiB)"/] --> P[bounded parser<br/>size, depth, nodes, strings, integers]
+  P -- violation --> INV[INVALID<br/>constant code + schema path]
+  P --> S[structural checks R01-R03<br/>keys, ranges, ids, same-site references]
+  S -- violation --> INV
+  S --> C[capacity and policy rules R04-R17<br/>integer arithmetic]
+  C --> F[sorted findings<br/>bounded references and operands]
+  F --> K[review checklist R18<br/>never marks an item complete]
+  K --> B{output bounds}
+  B -- exceeded --> INC[INCOMPLETE]
+  B -- within --> OUT[/"result JSON on stdout<br/>PASS_FOR_MODELED_RULES or FAIL"/]
