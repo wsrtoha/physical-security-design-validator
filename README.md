@@ -76,4 +76,4 @@ Architecture, requirements and acceptance scenarios: the author, drawing on a ba
 
 ## License
 
-No license has been chosen for this candidate yet.
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
