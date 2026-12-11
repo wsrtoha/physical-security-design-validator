@@ -1,10 +1,31 @@
 # Physical Security Design Validator (fictional planning model)
 
+[![ci](https://github.com/wsrtoha/physical-security-design-validator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wsrtoha/physical-security-design-validator/actions/workflows/ci.yml?query=branch%3Amain)
+
 A small, offline tool for one question: **do the declared numbers in an electronic security design add up?** It reads a fictional multi-site design with cameras, recorders, door controllers, power groups, zones, flows and license pools. Then it checks storage, ingest, channels, licenses, power, backup runtime and standby recorders against the values the design itself declares. It reports what fails, by how much, and which review items a person still has to complete.
 
 It runs on the Python 3.11+ standard library. No network, no device connections, no model, no database, no configuration changes.
 
 > **Scope and maturity.** This is a reference implementation of a fictional planning model, tested on invented designs. It is not a design tool of record, not an installation guide and not a compliance check. It does not model camera coverage, door egress behavior, cabling or vendor products, and it never calls a design secure, approved or ready to install. A clean result means only that the declared values are consistent under the rules below. Every checklist item still needs review by a qualified person.
+
+## Example in action
+
+The demonstrations validate three clean fictional designs, a set of designs with one seeded fault each, and invalid input. They run offline:
+
+```
+python3 demo/run_demos.py demo-results
+```
+
+Excerpt (rows D-01, D-04, D-23, L-5) from the committed [`demo/results/summary.md`](demo/results/summary.md):
+
+| Check | Result | Title |
+|---|---|---|
+| D-01 | PASS | Clean office scenario passes every modeled rule |
+| D-04 | PASS | Seeded fault campus_missing_standby is reported by R15 |
+| D-23 | PASS | Invalid input (trailing comma) stops with a constant code and no calculation |
+| L-5 | LIMITATION | The result is a consistency check of declared values, not an approval: a clean design returns PASS_FOR_MODELED_RULES and every checklist item still requires human review |
+
+Full run: 33 checks, 28 PASS, 5 documented LIMITATION, 0 FINDING, 0 FAIL.
 
 ## Architecture
 
